@@ -1,0 +1,27 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "json"
+require_relative "../lib/fits_parser"
+
+path = ARGV[0]
+abort "Usage: fits-parser /path/to/file.fit" if path.nil? || path.strip.empty?
+
+FitsParser.open(path) do |parser|
+  hdus = parser.parse_hdus
+  summary = hdus.map.with_index do |hdu, idx|
+    header = hdu[:header]
+    {
+      index: idx,
+      xtension: header["XTENSION"] || "PRIMARY",
+      extname: header["EXTNAME"],
+      naxis: header["NAXIS"],
+      naxis1: header["NAXIS1"],
+      naxis2: header["NAXIS2"],
+      tfields: header["TFIELDS"],
+      data_size: hdu[:data_size]
+    }
+  end
+
+  puts JSON.pretty_generate(summary)
+end
