@@ -5,8 +5,8 @@ require_relative "lib/fits_parser/version"
 Gem::Specification.new do |spec|
   spec.name = "fits_parser"
   spec.version = FitsParser::VERSION
-  spec.authors = ["Codex"]
-  spec.email = ["dev@example.com"]
+  spec.authors = ["Tim Bass"]
+  spec.email = ["tim@unix.com"]
 
   spec.summary = "Minimal FITS (.fit/.fits) parser for astronomy data"
   spec.description = "A lightweight Ruby parser for FITS files with header/HDU parsing and basic BINTABLE support."
