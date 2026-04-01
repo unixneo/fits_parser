@@ -101,6 +101,27 @@ bin/fits-parser /path/to/file.fit
 
 Prints a JSON summary of HDUs.
 
+## Testing
+
+Run tests:
+
+```bash
+rake test
+```
+
+Alternative direct test command:
+
+```bash
+ruby -Ilib:test test/fits_parser_test.rb
+```
+
+Quick syntax checks:
+
+```bash
+ruby -c lib/fits_parser.rb
+ruby -c lib/fits_parser/parser.rb
+```
+
 ## Notes
 
 - FITS is broad; this gem intentionally implements a practical subset.
