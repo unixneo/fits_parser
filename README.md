@@ -41,6 +41,58 @@ FitsParser.open("/path/to/file.fits") do |parser|
 end
 ```
 
+### Stream BINTABLE rows (memory-safe)
+
+Use this when tables are large and you do not want to load all rows at once.
+
+```ruby
+require "fits_parser"
+
+FitsParser.open("/path/to/file.fits") do |parser|
+  hdus = parser.parse_hdus
+  table_hdu = hdus.find { |h| h[:header]["XTENSION"] == "BINTABLE" }
+  raise "No BINTABLE found" unless table_hdu
+
+  columns = parser.bintable_columns(table_hdu)
+  p columns
+
+  parser.each_bintable_row(table_hdu).with_index do |row, idx|
+    puts "row=#{idx} #{row.inspect}"
+    break if idx >= 4 # sample only first 5 rows
+  end
+end
+```
+
+### Read one specific row by index
+
+```ruby
+require "fits_parser"
+
+target_index = 123
+
+FitsParser.open("/path/to/file.fits") do |parser|
+  hdu = parser.parse_hdus.find { |h| h[:header]["XTENSION"] == "BINTABLE" }
+  row = nil
+  parser.each_bintable_row(hdu).with_index do |r, i|
+    if i == target_index
+      row = r
+      break
+    end
+  end
+  p row
+end
+```
+
+## API Summary
+
+- `FitsParser.new(path)` opens a FITS file.
+- `FitsParser.open(path) { |parser| ... }` block form with auto-close.
+- `parse_hdus` returns HDU metadata (headers, data positions, sizes).
+- `read_bintable(hdu)` returns `{ columns:, rows: }` (loads all rows).
+- `bintable_columns(hdu)` returns column metadata only.
+- `each_bintable_row(hdu)` yields rows one by one (streaming).
+- `close` closes the file handle.
+
 ## CLI
 
 ```bash
