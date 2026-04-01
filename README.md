@@ -2,6 +2,14 @@
 
 A minimal Ruby gem to parse astronomy FITS files (`.fit` / `.fits`).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19363404.svg)](https://doi.org/10.5281/zenodo.19363404)
+
+## Citation
+
+If you use `fits_parser` in research or publications, cite:
+
+Bass, T. (2026). *fits_parser* (v0.1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.19363404
+
 ## Features
 
 - Parse FITS HDUs and headers.

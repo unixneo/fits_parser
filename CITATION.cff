@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: fits_parser
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Bass
+    given-names: Tim
+    email: tim@unix.com
+repository-code: "https://github.com/unixneo/fits_parser"
+license: MIT
+version: 0.1.0
+doi: 10.5281/zenodo.19363404
+date-released: 2026-04-01

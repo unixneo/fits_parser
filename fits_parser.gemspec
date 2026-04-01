@@ -17,10 +17,11 @@ Gem::Specification.new do |spec|
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = spec.homepage
   spec.metadata["changelog_uri"] = "#{spec.homepage}/releases"
+  spec.metadata["citation_doi"] = "10.5281/zenodo.19363404"
   spec.metadata["rubygems_mfa_required"] = "true"
 
   spec.files = Dir.chdir(__dir__) do
-    Dir["lib/**/*.rb", "bin/*", "README.md", "LICENSE.txt"]
+    Dir["lib/**/*.rb", "bin/*", "README.md", "LICENSE.txt", "CITATION.cff"]
   end
   spec.bindir = "bin"
   spec.executables = ["fits-parser"]
